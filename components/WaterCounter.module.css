@@ -1,0 +1,39 @@
+.wrap {
+  text-align: center;
+  margin-top: 20px;
+  flex-shrink: 0;
+}
+
+.label {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin-bottom: 2px;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+}
+
+.num {
+  font-family: var(--font-syne), 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 4.2rem;
+  line-height: 1;
+  background: linear-gradient(140deg, #c4a8ff 0%, #e040fb 50%, #6699ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.3s;
+}
+
+.denom {
+  font-family: var(--font-syne), 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--faint);
+}

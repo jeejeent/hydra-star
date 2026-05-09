@@ -1,0 +1,91 @@
+:root {
+  --bg: #04030e;
+  --deep: #07061a;
+  --glass-bg: rgba(140, 120, 255, 0.04);
+  --glass-border: rgba(180, 160, 255, 0.12);
+  --glass-shine: rgba(255, 255, 255, 0.06);
+  --purple: #9b72ff;
+  --magenta: #e040fb;
+  --blue: #4488ff;
+  --cyan: #22d3ee;
+  --pink: #f472b6;
+  --text: #ede9ff;
+  --muted: rgba(237, 233, 255, 0.45);
+  --faint: rgba(237, 233, 255, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  overflow: hidden;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--lo);
+    transform: scale(1);
+  }
+  50% {
+    opacity: var(--hi);
+    transform: scale(1.6);
+  }
+}
+
+@keyframes gal-spin {
+  0% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    filter: hue-rotate(60deg) brightness(1.15);
+  }
+  100% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+}
+
+@keyframes btn-pop {
+  0% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(0.91);
+  }
+  45% {
+    transform: scale(1.07);
+  }
+  72% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.fly-star {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform, opacity;
+}
+
+.burst-dot {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+}

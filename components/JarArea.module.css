@@ -1,0 +1,200 @@
+.jarArea {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.jarAura {
+  position: absolute;
+  width: 260px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(30px);
+  pointer-events: none;
+  transition: background 1.2s ease, opacity 1.2s ease;
+}
+
+.jar {
+  position: relative;
+  width: 170px;
+}
+
+/* Lid */
+.lid {
+  position: relative;
+  width: 150px;
+  height: 18px;
+  background: rgba(200, 180, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  border-radius: 6px 6px 0 0;
+  margin: 0 auto;
+  z-index: 3;
+}
+.lid::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: var(--glass-shine);
+  border-radius: 1px;
+}
+
+/* Neck */
+.neck {
+  position: relative;
+  width: 126px;
+  height: 22px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-top: none;
+  margin: 0 auto;
+  z-index: 2;
+  overflow: hidden;
+}
+.neck::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+}
+
+/* Body */
+.bodyOuter {
+  position: relative;
+  width: 170px;
+  height: 230px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+.bodyGlass {
+  position: absolute;
+  inset: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid var(--glass-border);
+  border-top: none;
+  border-radius: 0 0 32px 32px;
+  overflow: hidden;
+  transition: box-shadow 1s ease;
+}
+.bodyGlass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12px;
+  width: 8px;
+  bottom: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, transparent 100%);
+  border-radius: 4px;
+}
+.bodyGlass::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 14px;
+  width: 4px;
+  bottom: 40px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 100%);
+  border-radius: 2px;
+}
+
+/* Nebula layer */
+.nebulaLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  background:
+    radial-gradient(ellipse 110px 80px at 35% 70%, rgba(224, 64, 251, 0.18) 0%, transparent 100%),
+    radial-gradient(ellipse 80px 100px at 70% 45%, rgba(100, 80, 255, 0.14) 0%, transparent 100%),
+    radial-gradient(ellipse 60px 60px at 55% 90%, rgba(90, 150, 255, 0.16) 0%, transparent 100%);
+  pointer-events: none;
+}
+.nebulaOn {
+  opacity: 1;
+}
+
+/* Galaxy layer */
+.galaxyLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  pointer-events: none;
+}
+.galaxyOn {
+  opacity: 1;
+  animation: gal-spin 12s linear infinite;
+}
+.galaxyLayer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 140px 80px at 50% 50%, rgba(180, 120, 255, 0.3) 0%, transparent 100%),
+    radial-gradient(ellipse 80px 140px at 30% 40%, rgba(224, 64, 251, 0.22) 0%, transparent 100%),
+    radial-gradient(ellipse 70px 70px at 75% 65%, rgba(0, 220, 255, 0.18) 0%, transparent 100%),
+    radial-gradient(ellipse 50px 90px at 60% 25%, rgba(100, 200, 255, 0.14) 0%, transparent 100%);
+}
+.galaxyLayer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60px 60px at 45% 55%,
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 100%
+  );
+}
+
+.jarStarsInner {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Done message */
+.doneMsg {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease 0.4s;
+}
+.doneMsgShow {
+  opacity: 1;
+}
+.doneText {
+  font-family: var(--font-syne), 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #c4a8ff, #e040fb, #6699ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.doneSub {
+  font-size: 0.65rem;
+  color: rgba(237, 233, 255, 0.3);
+  margin-top: 2px;
+}

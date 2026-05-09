@@ -1,0 +1,17 @@
+.bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(100, 60, 255, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 80%, rgba(220, 60, 250, 0.05) 0%, transparent 60%),
+    var(--bg);
+  z-index: 0;
+}
+
+.star {
+  position: fixed;
+  border-radius: 50%;
+  background: white;
+  pointer-events: none;
+  animation: twinkle var(--d) ease-in-out infinite var(--delay);
+}

@@ -1,0 +1,19 @@
+.header {
+  text-align: center;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: var(--font-syne), 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.logo span {
+  color: var(--purple);
+  opacity: 0.8;
+}
